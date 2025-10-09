@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Event Management System API",
+    "_postman_id": "a3f3c2c1-5b8d-4e7e-9b11-ems-collection",
+    "description": "Postman collection for the Event Management System Laravel API. Includes all required endpoints with sample payloads.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech Conference 2024\",\n  \"location\": \"Convention Center, Mumbai\",\n  \"start_time\": \"2026-06-15T09:00:00+05:30\",\n  \"end_time\": \"2026-06-15T17:00:00+05:30\",\n  \"max_capacity\": 500,\n  \"timezone\": \"Asia/Kolkata\",\n  \"description\": \"Annual technology conference\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "events"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Upcoming Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/events?per_page=10&timezone=Asia/Kolkata",
+              "host": ["{{baseUrl}}"],
+              "path": ["events"],
+              "query": [
+                {"key": "per_page", "value": "10"},
+                {"key": "timezone", "value": "Asia/Kolkata"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}?timezone=Asia/Kolkata",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}"],
+              "query": [{"key": "timezone", "value": "Asia/Kolkata"}]
+            }
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Conference Name\",\n  \"description\": \"Updated description\",\n  \"timezone\": \"UTC\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendees",
+      "item": [
+        {
+          "name": "Register Attendee",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+1234567890\",\n  \"notes\": \"Looking forward to the event\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}", "register"]
+            }
+          }
+        },
+        {
+          "name": "List Attendees",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}/attendees?per_page=15&search=",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}", "attendees"],
+              "query": [
+                {"key": "per_page", "value": "15"},
+                {"key": "search", "value": ""}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Attendee by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}/attendees/{{attendee_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}", "attendees", "{{attendee_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Attendee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"+9876543210\",\n  \"is_confirmed\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}/attendees/{{attendee_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}", "attendees", "{{attendee_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Attendee (Cancel Registration)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}/attendees/{{attendee_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}", "attendees", "{{attendee_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Confirm Attendee",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/events/{{event_id}}/attendees/{{attendee_id}}/confirm",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "{{event_id}}", "attendees", "{{attendee_id}}", "confirm"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "event_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "attendee_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
+
+

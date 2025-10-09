@@ -1,0 +1,84 @@
+# Root ignores for both backend (Laravel/PHP) and frontend (Next.js)
+
+# Node / Next.js
+node_modules/
+.next/
+.npm/
+.pnp.cjs
+.pnp.loader.mjs
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+out/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+frontend/.env.local
+frontend/.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Laravel / PHP (backend)
+backend/vendor/
+backend/storage/*.key
+backend/storage/*.cache
+backend/storage/*.txt
+backend/storage/logs/
+backend/storage/framework/cache/**
+backend/storage/framework/sessions/**
+backend/storage/framework/testing/**
+backend/storage/framework/views/**
+backend/storage/app/public/**
+backend/bootstrap/cache/*.php
+backend/public/storage
+backend/.phpunit.result.cache
+backend/composer.lock
+
+# Laravel - generated API docs & swagger cache
+backend/storage/api-docs/*.yaml
+backend/storage/api-docs/*.yml
+# keep the main json spec we authored
+!backend/storage/api-docs/api-docs.json
+
+# PHPUnit / Coverage
+backend/coverage/
+backend/phpunit.xml.cache
+
+# SQLite dev dbs
+backend/database/*.sqlite
+
+# Frontend build artifacts
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/coverage/
+
+# Frontend deps
+frontend/node_modules/
+frontend/package-lock.json
+
+# Logs
+backend/storage/logs/*.log
+frontend/*.log
+
+# Misc
+*.swp
+*.swo
+*.tmp
+*.cache
